@@ -1,0 +1,43 @@
+{
+  "engagement": {
+    "title": "Claims Intake Portal (illustrative example)",
+    "client": "Example Insurance Co. (fictional)",
+    "version": "0.3-draft",
+    "date": "2026-11-10"
+  },
+  "description": "Example Insurance Co. wants a single web portal where policyholders submit claims with documents, and claim handlers triage them. Today intake is split across email and a legacy form, so handlers re-key data and policyholders get no status updates. The target is a first release that covers submission, triage and status tracking for motor claims only.",
+  "plan_summary": {
+    "summary": "A React front end and a NestJS API sit in front of the client's existing claims system. Documents are stored in object storage and classified by an LLM service. Delivery is four phases: inception, MVP sprints, hardening, go-live.",
+    "stack": ["React", "NestJS", "PostgreSQL", "Object storage", "ICA chat-models API"],
+    "components": ["Policyholder portal", "Handler workbench", "Claims API", "Document service", "Notification service"]
+  },
+  "requirements": [
+    {"id": "FR-01", "priority": "M", "text": "A policyholder can submit a motor claim with up to 10 attachments.", "source": "spec.md US-1"},
+    {"id": "FR-02", "priority": "M", "text": "A handler sees a triage queue sorted by severity and age.", "source": "spec.md US-2"},
+    {"id": "FR-03", "priority": "M", "text": "A policyholder sees the current status of each claim.", "source": "spec.md US-3"},
+    {"id": "FR-04", "priority": "S", "text": "Attachments are auto-classified (photo, invoice, police report).", "source": "spec.md US-4"},
+    {"id": "FR-05", "priority": "C", "text": "Email notification on every status change.", "source": "spec.md US-5"},
+    {"id": "NFR-01", "priority": "M", "text": "Personal data stays in the client's EU region.", "source": "constitution.md P2"}
+  ],
+  "assumptions": [
+    {"id": "A-01", "category": "business", "text": "Only motor claims are in scope for release 1.", "status": "validated", "owner": "Client product owner", "requirement_ids": ["FR-01"], "client_note": "Confirmed in workshop 2."},
+    {"id": "A-02", "category": "integration", "text": "The legacy claims system exposes a REST API we can call from the portal.", "status": "needs-clarification", "owner": "Client IT lead", "requirement_ids": ["FR-02", "FR-03"], "client_note": "API documentation requested."},
+    {"id": "A-03", "category": "data", "text": "500 anonymised sample claims are available by the end of inception.", "status": "needs-clarification", "owner": "", "requirement_ids": ["FR-04"]},
+    {"id": "A-04", "category": "technical", "text": "The client provides a non-production environment within 2 weeks of kick-off.", "status": "validated", "owner": "Client IT lead"}
+  ],
+  "delivery_plan": {
+    "phases": [
+      {"id": "P1", "name": "Inception", "duration_weeks": 2, "milestones": ["Scope and assumptions agreed"], "gate": "Client signs off the inception package", "requirement_ids": []},
+      {"id": "P2", "name": "MVP sprints", "duration_weeks": 8, "milestones": ["Submission flow demo", "Triage queue demo"], "gate": "All Must requirements demonstrated in test", "requirement_ids": ["FR-01", "FR-02", "FR-03", "FR-04", "NFR-01"]},
+      {"id": "P3", "name": "Hardening", "duration_weeks": 3, "milestones": ["Security review complete"], "gate": "No open high-severity defects", "requirement_ids": ["NFR-01"]},
+      {"id": "P4", "name": "Go-live", "duration_weeks": 1, "milestones": ["Production release"], "gate": "Business acceptance recorded", "requirement_ids": []}
+    ]
+  },
+  "staffing_plan": [
+    {"role": "Engagement lead", "fte_by_phase": {"P1": 0.5, "P2": 0.2, "P3": 0.2, "P4": 0.5}},
+    {"role": "Lead architect", "fte_by_phase": {"P1": 1, "P2": 0.5, "P3": 0.3, "P4": 0.2}},
+    {"role": "Full-stack engineer", "fte_by_phase": {"P1": 0, "P2": 3, "P3": 2, "P4": 1}},
+    {"role": "QA engineer", "fte_by_phase": {"P1": 0, "P2": 1, "P3": 1, "P4": 0.5}}
+  ],
+  "signoff": {"signed": false}
+}
