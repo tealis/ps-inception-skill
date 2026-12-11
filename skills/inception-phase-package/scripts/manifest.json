@@ -1,0 +1,16 @@
+{
+  "scripts": {
+    "check_inception.py": {
+      "arguments": {
+        "--input": {"type": "input_path", "required": true},
+        "--output": {"type": "output_path", "required": true}
+      }
+    },
+    "render_inception.py": {
+      "arguments": {
+        "--input": {"type": "input_path", "required": true},
+        "--output": {"type": "output_path", "required": true}
+      }
+    }
+  }
+}
