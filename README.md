@@ -17,7 +17,6 @@ Skill name: `inception-phase-package`
 ps-skill-inception/            <- repository root (this folder)
 ├── README.md                  <- outside the scanned folder
 ├── .gitignore                 <- outside the scanned folder
-├── submission/                <- outside the scanned folder (impact slide text, video script, checklist)
 ├── tests/                     <- outside the scanned folder
 └── skills/                    <- the folder to configure in BYOS
     └── inception-phase-package/
